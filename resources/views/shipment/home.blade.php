@@ -1120,11 +1120,11 @@ window.smartsupp||(function(d) {
             <div class="topbar-contact">
                 <div class="topbar-contact-item">
                     <i class="fas fa-phone-alt"></i>
-                    <a href="tel:+4906251986620">+49 (0) 6251 986 620</a>
+                    {{-- <a href="tel:+4906251986620">+49 (0) 6251 986 620</a> --}}
                 </div>
                 <div class="topbar-contact-item">
                     <i class="fas fa-envelope"></i>
-                    <a href="mailto:support@santashiplogistics.org">support@santashiplogistics.com</a>
+                    <a href="mailto:support@orbistransitways.org">support@orbistransitways.org</a>
                 </div>
             </div>
         </div>
@@ -1535,8 +1535,8 @@ window.smartsupp||(function(d) {
             <div>
                 <div class="footer-col-title"><i class="fas fa-address-card"></i> Contact Us</div>
                 <ul class="footer-links">
-                    <li><a href="mailto:support@santashiplogistics.org"><i class="fas fa-envelope"></i> support@santashiplogistics.com</a></li>
-                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> 720 Grand Blvd, Deer Park, NY 11729, USA</a></li>
+                    <li><a href="mailto:support@orbistransitways.org"><i class="fas fa-envelope"></i> support@orbistransitways.org</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i>  Sverres gate 126, Sandefjord<br>We are have offices round the global that is why we are able to ship wordwide</a></li>
                 </ul>
             </div>
             <div>
