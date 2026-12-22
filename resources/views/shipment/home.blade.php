@@ -1165,12 +1165,18 @@ window.smartsupp||(function(d) {
         {{-- STATUS STEP TRACKER --}}
         @php
             $statusLower = strtolower($shipment->status ?? '');
-            $currentStep = 0;
-            if (str_contains($statusLower, 'picked') || str_contains($statusLower, 'pickup')) $currentStep = 0;
-            if (str_contains($statusLower, 'transit') || str_contains($statusLower, 'ship'))  $currentStep = 1;
-            if (str_contains($statusLower, 'custom') || str_contains($statusLower, 'clear'))  $currentStep = 2;
-            if (str_contains($statusLower, 'delivery') || str_contains($statusLower, 'out'))  $currentStep = 3;
-            if (str_contains($statusLower, 'delivered'))                                       $currentStep = 4;
+            $currentStep = null;
+            if (str_contains($statusLower, 'delivered')) {
+                $currentStep = 4;
+            } elseif (str_contains($statusLower, 'picked') || str_contains($statusLower, 'pickup')) {
+                $currentStep = 0;
+            } elseif (str_contains($statusLower, 'transit') || str_contains($statusLower, 'ship')) {
+                $currentStep = 1;
+            } elseif (str_contains($statusLower, 'custom') || str_contains($statusLower, 'clear')) {
+                $currentStep = 2;
+            } elseif (str_contains($statusLower, 'delivery') || str_contains($statusLower, 'out')) {
+                $currentStep = 3;
+            }
             $steps = [
                 ['icon' => 'fa-box',          'label' => 'Picked Up'],
                 ['icon' => 'fa-shipping-fast','label' => 'In Transit'],
@@ -1180,14 +1186,16 @@ window.smartsupp||(function(d) {
             ];
         @endphp
         <div class="status-steps">
-            @foreach($steps as $i => $step)
-            @if($i === $currentStep)
-            <div class="step-item current">
-                <div class="step-dot"><i class="fas {{ $step['icon'] }}"></i></div>
-                <span class="step-label">{{ $step['label'] }}</span>
-            </div>
+            @if($currentStep !== null)
+                @foreach($steps as $i => $step)
+                    @if($i === $currentStep)
+                    <div class="step-item current">
+                        <div class="step-dot"><i class="fas {{ $step['icon'] }}"></i></div>
+                        <span class="step-label">{{ $step['label'] }}</span>
+                    </div>
+                    @endif
+                @endforeach
             @endif
-            @endforeach
         </div>
 
         <div class="badge-group">

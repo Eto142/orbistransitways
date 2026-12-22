@@ -227,7 +227,18 @@
             <div class="row g-3">
                 <div class="col-md-3">
                     <label class="form-label">Status</label>
-                    <input name="status" type="text" class="form-control" value="{{ old('status', $shipment->status) }}" required>
+                    @php
+                        $statuses = ['Order Received','Processing','Picked Up','In Transit','Customs Clearance','Out for Delivery','Delivered','On Hold','Cancelled'];
+                        $currentStatus = old('status', $shipment->status);
+                    @endphp
+                    <select name="status" class="form-select" required>
+                        @foreach($statuses as $status)
+                            <option value="{{ $status }}" {{ $currentStatus === $status ? 'selected' : '' }}>{{ $status }}</option>
+                        @endforeach
+                        @if(!in_array($currentStatus, $statuses, true))
+                            <option value="{{ $currentStatus }}" selected>{{ $currentStatus }} (current/custom)</option>
+                        @endif
+                    </select>
                 </div>
 
                 <div class="col-md-3">

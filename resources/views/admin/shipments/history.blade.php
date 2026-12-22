@@ -37,7 +37,12 @@
                     </div>
                     <div class="col-12 col-md-2">
                         <label class="form-label">Status</label>
-                        <input type="text" name="status" class="form-control" placeholder="In Transit, Delivered..." required>
+                        @php $statuses = ['Order Received','Processing','Picked Up','In Transit','Customs Clearance','Out for Delivery','Delivered','On Hold','Cancelled']; @endphp
+                        <select name="status" class="form-select" required>
+                            @foreach($statuses as $status)
+                                <option value="{{ $status }}" {{ old('status') === $status ? 'selected' : '' }}>{{ $status }}</option>
+                            @endforeach
+                        </select>
                     </div>
                     <div class="col-12 col-md-3">
                         <label class="form-label">Remarks</label>

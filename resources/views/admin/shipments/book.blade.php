@@ -349,7 +349,7 @@
                 <div class="col-md-3">
                     <label class="form-label fw-semibold">Initial Status <span class="text-danger">*</span></label>
                     <select name="status" class="form-select" required>
-                        @php $statuses = ['Order Received','Processing','In Transit','Out for Delivery','Delivered','On Hold','Cancelled']; @endphp
+                        @php $statuses = ['Order Received','Processing','Picked Up','In Transit','Customs Clearance','Out for Delivery','Delivered','On Hold','Cancelled']; @endphp
                         @foreach($statuses as $s)
                             <option value="{{ $s }}" {{ old('status','Order Received') == $s ? 'selected' : '' }}>{{ $s }}</option>
                         @endforeach

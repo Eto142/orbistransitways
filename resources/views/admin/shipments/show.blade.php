@@ -25,15 +25,18 @@
 
             <form action="{{ route('admin.shipments.status', $shipment->id) }}" method="POST" class="d-flex gap-2">
                 @csrf
-               
-                <input
-                    type="text"
-                    name="status"
-                    class="form-control form-control-sm"
-                    value="{{ $shipment->status }}"
-                    placeholder="Enter shipment status"
-                    required
-                >
+
+                @php
+                    $statuses = ['Order Received','Processing','Picked Up','In Transit','Customs Clearance','Out for Delivery','Delivered','On Hold','Cancelled'];
+                @endphp
+                <select name="status" class="form-select form-select-sm" required>
+                    @foreach($statuses as $status)
+                        <option value="{{ $status }}" {{ $shipment->status === $status ? 'selected' : '' }}>{{ $status }}</option>
+                    @endforeach
+                    @if(!in_array($shipment->status, $statuses, true))
+                        <option value="{{ $shipment->status }}" selected>{{ $shipment->status }} (current/custom)</option>
+                    @endif
+                </select>
                 <button class="btn btn-primary btn-sm">
                     Update Status
                 </button>

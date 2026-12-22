@@ -194,7 +194,7 @@
                 <label class="form-label fw-semibold" style="font-size:.82rem;">Status</label>
                 <select name="status" class="form-select">
                     <option value="">All Statuses</option>
-                    @foreach(['Order Received','Picked Up','In Transit','Customs Clearance','Out for Delivery','Delivered'] as $s)
+                    @foreach(['Order Received','Processing','Picked Up','In Transit','Customs Clearance','Out for Delivery','Delivered','On Hold','Cancelled'] as $s)
                         <option value="{{ $s }}" {{ request('status') === $s ? 'selected' : '' }}>{{ $s }}</option>
                     @endforeach
                 </select>
