@@ -13,11 +13,6 @@ Route::middleware('web')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-        Route::get('/admin/change-password', [AuthController::class, 'showChangePassword'])
-        ->name('change.password');
-
-    Route::post('/admin/change-password', [AuthController::class, 'updatePassword'])
-        ->name('change.password.post');
 
     // Protected routes
     Route::middleware('auth:admin')->group(function () {
@@ -29,18 +24,17 @@ Route::middleware('web')->prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
         Route::post('/settings', [SettingsController::class, 'update'])->name('settings.update');
-        
+
+        Route::get('/change-password', [AuthController::class, 'showChangePassword'])->name('change.password');
+        Route::post('/change-password', [AuthController::class, 'updatePassword'])->name('change.password.post');
+
+        // Admin email composer
+        Route::get('/send-email', [SendEmailController::class, 'index'])->name('send.email');
+        Route::post('/send-email', [SendEmailController::class, 'send'])->name('send.email.post');
+
+        // Sent email history
+        Route::get('/sent-emails', [SendEmailController::class, 'sentEmails'])->name('sent-emails');
+        Route::delete('/sent-emails/{email}', [SendEmailController::class, 'destroy'])->name('sent-emails.destroy');
+        Route::delete('/sent-emails', [SendEmailController::class, 'clearAll'])->name('sent-emails.clear');
     });
-
-
-    //  Route::prefix('admin/mail')->group(function() {
-    // Route::get('/compose/{user}', [MailController::class, 'compose'])->name('mail.compose');
-    // Route::post('/send', [MailController::class, 'send'])->name('users.send-mail');
-    // Route::get('/history', [MailController::class, 'history'])->name('admin.mail.history');
-
-    
-Route::get('/send-email', [SendEmailController::class, 'index'])->name('send.email');
-Route::post('/send-email', [SendEmailController::class, 'send'])->name('send.email.post');
-
-
 });

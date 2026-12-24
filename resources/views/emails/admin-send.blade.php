@@ -5,6 +5,9 @@
     <title>{{ $subjectLine ?? 'Notification' }}</title>
 </head>
 <body style="font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 0;">
+    <div style="display:none;max-height:0;overflow:hidden;">
+        A message from Orbistransitways regarding {{ $subjectLine ?? 'your shipment' }}.
+    </div>
     <div style="width: 100%; padding: 30px 0;">
         <div style="max-width: 600px; margin: auto; background: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
 
@@ -23,9 +26,15 @@
 
             <!-- Body -->
             <div style="padding: 25px;">
-                {{-- <h2 style="color: #333333; font-size: 20px; margin-bottom: 15px;">{{ $subjectLine }}</h2> --}}
-                <p style="font-size: 15px; line-height: 1.6; color: #555555; margin-bottom: 15px;">
+                <h2 style="color: #003366; font-size: 20px; margin: 0 0 15px;">
+                    {{ $subjectLine }}
+                </h2>
+                <p style="font-size: 15px; line-height: 1.6; color: #555555; margin-bottom: 25px;">
                     {!! nl2br(e($bodyMessage)) !!}
+                </p>
+                <p style="font-size: 14px; line-height: 1.5; color: #555555;">
+                    Sincerely,<br>
+                    <strong>The Orbistransitways Team</strong>
                 </p>
             </div>
 
